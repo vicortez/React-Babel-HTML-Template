@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App title</title>
+
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Import Map (React version pinned explicitly) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.7",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.7/client?deps=react@19.2.7",
+          "lucide-react": "https://esm.sh/lucide-react@0.469.0?deps=react@19.2.7"
+        }
+      }
+    </script>
+
+    <!-- 3. Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+      import React from 'react'
+      import { createRoot } from 'react-dom/client'
+      import { Rocket } from 'lucide-react'
+
+      function App() {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-gray-100">
+            <div className="flex items-center gap-3 bg-white px-6 py-4 rounded-xl shadow-md border border-gray-200">
+              <Rocket className="w-6 h-6 text-blue-600" />
+              <h1 className="text-xl font-bold text-gray-800">Hello World</h1>
+            </div>
+          </div>
+        )
+      }
+
+      const root = createRoot(document.getElementById('root'))
+      root.render(<App />)
+    </script>
+  </body>
+</html>
